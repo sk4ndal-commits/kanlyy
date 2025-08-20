@@ -238,7 +238,8 @@ fun MainLayout() {
                                 refreshData()
                             },
                             onTaskSelected = { task ->
-                                selectedTask = task
+                                // Set selectedTasks to contain only this task's ID
+                                selectedTasks = setOf(task.id)
                             },
                             onTaskDeleted = { taskId ->
                                 taskService.deleteTask(taskId)

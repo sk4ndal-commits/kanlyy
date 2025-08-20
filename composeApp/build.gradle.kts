@@ -40,8 +40,26 @@ compose.desktop {
 
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "org.example.project"
+            packageName = "Tasklyy"
             packageVersion = "1.0.0"
+            
+            // Windows specific configuration
+            windows {
+                // Add application to Start menu
+                menuGroup = "Tasklyy"
+                
+                // Add shortcut to desktop
+                shortcut = true
+                
+                // Customize MSI settings
+                msiPackageVersion = "1.0.0"
+                
+                // Set JVM options if needed
+                // jvmArgs("--add-opens", "java.base/java.lang=ALL-UNNAMED")
+            }
+            
+            // Include additional files in the distribution
+            appResourcesRootDir.set(project.layout.projectDirectory.dir("src/jvmMain/resources"))
         }
     }
 }
